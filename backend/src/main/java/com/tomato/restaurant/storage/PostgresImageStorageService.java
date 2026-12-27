@@ -14,6 +14,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.sql.Timestamp;
+import java.time.Instant;
 import java.util.UUID;
 import java.util.regex.Pattern;
 
@@ -79,11 +81,12 @@ public class PostgresImageStorageService implements ImageStorageService {
         String filename = UUID.randomUUID() + "." + detected.extension();
 
         jdbcTemplate.update(
-                "INSERT INTO uploaded_images (filename, content_type, size_bytes, data) VALUES (?, ?, ?, ?)",
+                "INSERT INTO uploaded_images (filename, content_type, size_bytes, data, created_at) VALUES (?, ?, ?, ?, ?)",
                 filename,
                 detected.contentType(),
                 (long) bytes.length,
-                bytes
+                bytes,
+                Timestamp.from(Instant.now())
         );
 
         log.debug("Persisted uploaded image {} ({} bytes, {}) in PostgreSQL", filename, bytes.length, detected.contentType());
