@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" height="320" role="img" aria-label="Tomato Live — Full-Stack Food Delivery and Real-Time Rider Dispatch Platform">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="55%" stop-color="#141114"/>
+      <stop offset="100%" stop-color="#0d0b0d"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff6b35"/>
+      <stop offset="50%" stop-color="#ff9e44"/>
+      <stop offset="100%" stop-color="#ffc857"/>
+      <animate attributeName="x1" values="0%;-40%;0%" dur="6s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="100%;140%;100%" dur="6s" repeatCount="indefinite"/>
+    </linearGradient>
+    <radialGradient id="orbA" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff6b35" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ff6b35" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbB" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffc857" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#ffc857" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sweep" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffc857" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#f5f1ea" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="1200" height="320" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Background -->
+    <rect width="1200" height="320" fill="url(#bgGrad)"/>
+    <rect width="1200" height="320" fill="url(#grid)"/>
+
+    <!-- Drifting warm bokeh orbs -->
+    <circle cx="190" cy="70" r="220" fill="url(#orbA)">
+      <animate attributeName="cx" values="190;280;190" dur="10s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="70;110;70" dur="10s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1010" cy="240" r="210" fill="url(#orbB)">
+      <animate attributeName="cx" values="1010;920;1010" dur="12s" repeatCount="indefinite"/>
+      <animate attributeName="cy" values="240;190;240" dur="12s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Diagonal light sheen sweep -->
+    <rect x="-360" y="0" width="280" height="320" fill="url(#sweep)" transform="skewX(-20)">
+      <animate attributeName="x" values="-400;1600" dur="7s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Top glowing hairline -->
+    <rect x="0" y="0" width="1200" height="4" fill="url(#accentGrad)"/>
+
+    <!-- Pulsing brand emblem -->
+    <g transform="translate(88, 108)">
+      <circle cx="48" cy="48" r="56" fill="none" stroke="#ff6b35" stroke-opacity="0.35" stroke-width="2">
+        <animate attributeName="r" values="46;64;46" dur="2.8s" repeatCount="indefinite"/>
+        <animate attributeName="stroke-opacity" values="0.6;0;0.6" dur="2.8s" repeatCount="indefinite"/>
+      </circle>
+      <rect x="6" y="6" width="84" height="84" rx="22" fill="url(#accentGrad)"/>
+      <circle cx="48" cy="54" r="22" fill="#09090b"/>
+      <path d="M48 31 C48 23 54 18 60 18" stroke="#09090b" stroke-width="7" stroke-linecap="round" fill="none"/>
+      <path d="M38 35 C42 39 45 40 48 40 C51 40 54 39 58 35" stroke="#ffc857" stroke-width="5" stroke-linecap="round" fill="none"/>
+    </g>
+
+    <!-- Main headline -->
+    <text x="218" y="150" font-family="'Space Grotesk','Segoe UI',system-ui,sans-serif" font-size="60" font-weight="800" fill="#f5f1ea" letter-spacing="-1.5">
+      Tomato <tspan fill="url(#accentGrad)">Live</tspan>
+    </text>
+
+    <!-- Subtitle -->
+    <text x="220" y="192" font-family="'Inter','Segoe UI',system-ui,sans-serif" font-size="21" font-weight="500" fill="#d4cfc7">
+      Fresh Meals, Dispatched Intelligently &amp; Tracked in Real Time
+    </text>
+
+    <!-- Live telemetry pill row -->
+    <g transform="translate(220, 222)">
+      <!-- Pill 1: Live on Vercel -->
+      <rect x="0" y="0" width="168" height="36" rx="18" fill="#18181b" stroke="#4ade80" stroke-opacity="0.45" stroke-width="1.2"/>
+      <circle cx="20" cy="18" r="4.5" fill="#4ade80">
+        <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/>
+      </circle>
+      <text x="34" y="23" font-family="'Inter','Segoe UI',sans-serif" font-size="13" font-weight="700" fill="#6ee7a0">LIVE ON VERCEL</text>
+
+      <!-- Pill 2 -->
+      <rect x="182" y="0" width="194" height="36" rx="18" fill="#18181b" stroke="#ff6b35" stroke-opacity="0.45" stroke-width="1.2"/>
+      <text x="279" y="23" text-anchor="middle" font-family="'Inter','Segoe UI',sans-serif" font-size="13" font-weight="600" fill="#ff9e70">Zero-Clash Atomic Dispatch</text>
+
+      <!-- Pill 3 -->
+      <rect x="390" y="0" width="152" height="36" rx="18" fill="#18181b" stroke="#ffc857" stroke-opacity="0.45" stroke-width="1.2"/>
+      <text x="466" y="23" text-anchor="middle" font-family="'Inter','Segoe UI',sans-serif" font-size="13" font-weight="600" fill="#ffd166">PostGIS + Redis</text>
+
+      <!-- Pill 4 -->
+      <rect x="556" y="0" width="176" height="36" rx="18" fill="#18181b" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2"/>
+      <text x="644" y="23" text-anchor="middle" font-family="'Inter','Segoe UI',sans-serif" font-size="13" font-weight="600" fill="#7dd3fc">Grounded AI Support</text>
+    </g>
+
+    <!-- Animated pulsing route arc on right side -->
+    <g transform="translate(860, 48)" opacity="0.9">
+      <path id="miniRoute" d="M 30 160 C 90 40, 180 40, 260 110" fill="none" stroke="url(#accentGrad)" stroke-width="2.5" stroke-dasharray="6 6">
+        <animate attributeName="stroke-dashoffset" values="24;0" dur="1.4s" repeatCount="indefinite"/>
+      </path>
+      <circle cx="30" cy="160" r="8" fill="#ff6b35"/>
+      <text x="30" y="185" text-anchor="middle" font-family="'Inter',sans-serif" font-size="11" fill="#a1a1aa">Kitchen</text>
+      <circle cx="260" cy="110" r="8" fill="#4ade80"/>
+      <text x="260" y="135" text-anchor="middle" font-family="'Inter',sans-serif" font-size="11" fill="#a1a1aa">Customer</text>
+      <circle r="6" fill="#ffc857">
+        <animateMotion dur="3.4s" repeatCount="indefinite">
+          <mpath href="#miniRoute"/>
+        </animateMotion>
+      </circle>
+    </g>
+
+    <!-- Outer border -->
+    <rect x="0.75" y="0.75" width="1198.5" height="318.5" rx="22" fill="none" stroke="#f5f1ea" stroke-opacity="0.14" stroke-width="1.5"/>
+  </g>
+</svg>
