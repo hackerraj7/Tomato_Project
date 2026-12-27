@@ -1,0 +1,82 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:tomato_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=5000
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: false
+
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+
+management:
+  health:
+    db:
+      enabled: false
+    redis:
+      enabled: false
+
+app:
+  jwt:
+    # Test-only 32-byte key (not used in production)
+    secret: dG9tYXRvLWxpdmUtdGVzdC1zZWNyZXQta2V5LTIwMjYtMzItYnl0ZXM=
+    access-token-expiration: 900
+    refresh-token-expiration: 604800
+    issuer: tomato-live-test
+  cookie:
+    secure: false
+    same-site: Lax
+  cors:
+    allowed-origins: http://localhost:5173,http://127.0.0.1:5173
+  payment:
+    provider: MOCK
+    webhook-secret: whsec_aiopen_r2_test
+    webhook-tolerance-seconds: 300
+    currency: INR
+  dispatch:
+    initial-radius-meters: 3000
+    radius-step-meters: 2000
+    max-radius-meters: 10000
+    offer-timeout-seconds: 30
+    max-attempts: 5
+    location-max-age-seconds: 60
+    max-outbox-retries: 5
+    require-verified-rider: true
+    scheduler-enabled: false
+    stream-key: dispatch:orders:ready
+  tracking:
+    average-speed-kmh: 24.0
+    road-factor: 1.35
+    default-prep-buffer-minutes: 15
+    min-eta-recalc-move-meters: 100.0
+    location-freshness-seconds: 60
+    heartbeat-interval-ms: 60000
+    sse-timeout-ms: 30000
+    max-emitters-per-order: 10
+  support:
+    provider: MOCK
+    model: tomato-support-mock-v1
+    timeout-ms: 5000
+    max-message-length: 1000
+    rate-limit-per-minute: 60
+    delay-threshold-minutes: 15
+  bootstrap:
+    admin:
+      enabled: true
+      full-name: Test Admin
+      email: admin@tomatolive.test
+      password: AdminStrong!Password1
+      phone-number: "+15550009999"

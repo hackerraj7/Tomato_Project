@@ -1,0 +1,40 @@
+# Optional production override: docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# Terminate TLS at an upstream reverse proxy / load balancer (e.g., Caddy, Traefik, Nginx, ALB)
+# and set COOKIE_SECURE=true, SPRING_PROFILES_ACTIVE=prod, and strong random secrets in .env.
+services:
+  db:
+    ports: []
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: "1.5"
+
+  redis:
+    ports: []
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+          cpus: "0.75"
+
+  backend:
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      COOKIE_SECURE: "true"
+      COOKIE_SAME_SITE: Strict
+      PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:?Set strong PAYMENT_WEBHOOK_SECRET in prod}
+    deploy:
+      resources:
+        limits:
+          memory: 1.5G
+          cpus: "1.5"
+
+  frontend:
+    ports:
+      - "${FRONTEND_PORT:-80}:80"
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+          cpus: "0.5"

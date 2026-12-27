@@ -1,0 +1,626 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Default: Midnight Food Bazaar Dark Mode */
+  :root,
+  [data-theme='dark'] {
+    color-scheme: dark;
+
+    --bg: #09090b;
+    --bg-elevated: #101012;
+    --surface: rgba(21, 21, 21, 0.86);
+    --surface-solid: #151515;
+    --surface-muted: #1b1b1e;
+    --surface-hover: #242428;
+    --surface-ops: #0c0c0f;
+    --header-bg: rgba(9, 9, 11, 0.82);
+
+    --ink: #f5f1ea;
+    --ink-secondary: #d4cfc7;
+    --ink-muted: #a1a1aa;
+
+    --accent-hex: #ff6b35;
+    --accent-hover: #ff7e4f;
+    --accent-text: #ff8559;
+    --accent-soft: rgba(255, 107, 53, 0.15);
+
+    --gold: #ffc857;
+    --gold-soft: rgba(255, 200, 87, 0.14);
+
+    --success-text: #6ee7a0;
+    --success-soft: rgba(74, 222, 128, 0.13);
+    --warning-text: #ffc857;
+    --warning-soft: rgba(255, 200, 87, 0.13);
+
+    --border-glass: rgba(245, 241, 234, 0.11);
+    --border-subtle: rgba(245, 241, 234, 0.07);
+    --border-strong: rgba(255, 107, 53, 0.45);
+
+    --shadow-subtle: 0 2px 10px -2px rgba(0, 0, 0, 0.45);
+    --shadow-card: 0 18px 42px -18px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(245, 241, 234, 0.06);
+    --shadow-glow: 0 8px 26px -6px rgba(255, 107, 53, 0.48), 0 2px 10px -4px rgba(255, 200, 87, 0.22);
+
+    --skeleton-tone: rgba(245, 241, 234, 0.08);
+    --skeleton-highlight: rgba(245, 241, 234, 0.14);
+
+    /* HSL tokens consumed by Tailwind/Radix primitives */
+    --background: 240 10% 4%;
+    --foreground: 38 33% 94%;
+    --card: 0 0% 8.5%;
+    --card-foreground: 38 33% 94%;
+    --popover: 240 6% 10%;
+    --popover-foreground: 38 33% 94%;
+    --primary: 16 100% 60%;
+    --primary-foreground: 240 10% 4%;
+    --secondary: 240 5% 11%;
+    --secondary-foreground: 38 33% 94%;
+    --muted: 240 5% 13%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 16 100% 60%;
+    --accent-foreground: 38 33% 94%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 38 14% 19%;
+    --input: 38 12% 24%;
+    --ring: 16 100% 60%;
+    --radius: 0.875rem;
+  }
+
+  /* Optional Warm Cream Light Mode */
+  [data-theme='light'] {
+    color-scheme: light;
+
+    --bg: #faf7f2;
+    --bg-elevated: #f4eee4;
+    --surface: rgba(255, 255, 255, 0.92);
+    --surface-solid: #ffffff;
+    --surface-muted: #f2ece2;
+    --surface-hover: #e9e1d4;
+    --surface-ops: #f6f2eb;
+    --header-bg: rgba(250, 247, 242, 0.86);
+
+    --ink: #09090b;
+    --ink-secondary: #3f3a34;
+    --ink-muted: #645e56;
+
+    --accent-hex: #ff6b35;
+    --accent-hover: #e95620;
+    --accent-text: #c2410c;
+    --accent-soft: rgba(255, 107, 53, 0.12);
+
+    --gold: #b47800;
+    --gold-soft: rgba(217, 155, 22, 0.14);
+
+    --success-text: #157347;
+    --success-soft: rgba(22, 121, 75, 0.1);
+    --warning-text: #9a5b00;
+    --warning-soft: rgba(154, 91, 0, 0.1);
+
+    --border-glass: rgba(9, 9, 11, 0.1);
+    --border-subtle: rgba(9, 9, 11, 0.06);
+    --border-strong: rgba(255, 107, 53, 0.5);
+
+    --shadow-subtle: 0 1px 3px 0 rgba(9, 9, 11, 0.06);
+    --shadow-card: 0 10px 28px -14px rgba(9, 9, 11, 0.14), 0 1px 3px rgba(9, 9, 11, 0.05);
+    --shadow-glow: 0 8px 22px -6px rgba(255, 107, 53, 0.42), 0 2px 8px -4px rgba(217, 155, 22, 0.2);
+
+    --skeleton-tone: rgba(9, 9, 11, 0.08);
+    --skeleton-highlight: rgba(9, 9, 11, 0.04);
+
+    --background: 36 44% 96%;
+    --foreground: 240 10% 4%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 4%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 4%;
+    --primary: 16 100% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 34 26% 92%;
+    --secondary-foreground: 240 10% 4%;
+    --muted: 34 20% 91%;
+    --muted-foreground: 32 8% 36%;
+    --accent: 16 100% 95%;
+    --accent-foreground: 17 88% 40%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 34 14% 84%;
+    --input: 34 12% 72%;
+    --ring: 16 100% 55%;
+    --radius: 0.875rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    @apply font-sans antialiased;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent-hex);
+    outline-offset: 2px;
+  }
+
+  /* Thin warm scrollbar matching Midnight Bazaar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(161, 161, 170, 0.32);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 107, 53, 0.6);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  @media (forced-colors: active) {
+    :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+      outline: 2px solid Highlight;
+    }
+  }
+}
+
+/* Midnight Food Bazaar Ambient Mesh Glow */
+.bazaar-mesh {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    radial-gradient(60rem 40rem at 8% -5%, rgba(255, 107, 53, 0.13), transparent 62%),
+    radial-gradient(50rem 36rem at 92% 8%, rgba(255, 200, 87, 0.08), transparent 60%),
+    radial-gradient(46rem 34rem at 52% 105%, rgba(255, 107, 53, 0.07), transparent 62%);
+}
+
+[data-theme='light'] .bazaar-mesh {
+  background-image:
+    radial-gradient(55rem 36rem at 8% -5%, rgba(255, 107, 53, 0.09), transparent 62%),
+    radial-gradient(45rem 30rem at 92% 8%, rgba(255, 200, 87, 0.08), transparent 60%);
+}
+
+/* Glass Surfaces */
+.glass-header {
+  background-color: var(--header-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.glass-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-card);
+}
+
+.card-hover {
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+
+/* Diagonal warm orange-to-pink sheen sweep across cards on hover */
+.card-sweep {
+  position: relative;
+  overflow: hidden;
+  transition: border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+.card-sweep::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 25%, rgba(255, 138, 0, 0.12) 48%, rgba(255, 46, 147, 0.07) 60%, transparent 78%);
+  transform: translateX(-120%);
+  transition: transform 650ms ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.card-sweep:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+.card-sweep:hover::before {
+  transform: translateX(120%);
+}
+
+/* Primary Orange-to-Gold Gradient CTA */
+.btn-bazaar-primary {
+  background: linear-gradient(125deg, #ff6b35, #ff8a47 52%, #ffc857 125%);
+  color: #09090b !important;
+  font-weight: 700;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-glow);
+  transition: transform 150ms ease, filter 150ms ease, box-shadow 150ms ease;
+}
+.btn-bazaar-primary:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+  box-shadow: 0 12px 30px -6px rgba(255, 107, 53, 0.6), 0 4px 14px -4px rgba(255, 200, 87, 0.3);
+}
+.btn-bazaar-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-bazaar-secondary {
+  background-color: var(--surface-muted);
+  border: 1px solid var(--border-glass);
+  color: var(--ink);
+  transition: background-color 160ms ease, border-color 160ms ease, transform 150ms ease;
+}
+.btn-bazaar-secondary:hover {
+  background-color: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+
+.gradient-text-bazaar {
+  background: linear-gradient(95deg, #ff6b35 0%, #ff9e44 52%, #ffc857 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme='light'] .gradient-text-bazaar {
+  background: linear-gradient(95deg, #c2410c 0%, #dd5b16 55%, #a16207 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Cleanly adapt legacy Tailwind white/gray utility surfaces in dark mode across ALL portals */
+[data-theme='dark'] .bg-white,
+[data-theme='dark'] .bg-white\/95,
+[data-theme='dark'] .bg-white\/90 {
+  background-color: var(--surface) !important;
+}
+[data-theme='dark'] .bg-red-50,
+[data-theme='dark'] .hover\:bg-red-50:hover {
+  background-color: rgba(239, 68, 68, 0.14) !important;
+}
+[data-theme='dark'] .text-red-600 {
+  color: #fca5a5 !important;
+}
+[data-theme='dark'] .bg-emerald-50 {
+  background-color: rgba(74, 222, 128, 0.13) !important;
+}
+[data-theme='dark'] .bg-amber-50 {
+  background-color: rgba(255, 200, 87, 0.13) !important;
+}
+[data-theme='dark'] select,
+[data-theme='dark'] textarea,
+[data-theme='dark'] input[type='text'],
+[data-theme='dark'] input[type='email'],
+[data-theme='dark'] input[type='password'],
+[data-theme='dark'] input[type='search'],
+[data-theme='dark'] input[type='tel'],
+[data-theme='dark'] input[type='number'],
+[data-theme='dark'] input[type='date'],
+[data-theme='dark'] input[type='time'] {
+  background-color: #111114 !important;
+  color: #f5f1ea !important;
+  border-color: rgba(245, 241, 234, 0.14) !important;
+}
+[data-theme='dark'] input::placeholder,
+[data-theme='dark'] textarea::placeholder {
+  color: rgba(161, 161, 170, 0.72) !important;
+}
+
+/* Visually hidden utility keeping content accessible to screen readers */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Skip link revealed on keyboard focus */
+.skip-link:focus-visible {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  background-color: #151515;
+  color: #f5f1ea;
+  border: 1px solid var(--border-strong);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+@keyframes tomato-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+.skeleton-block {
+  background-color: var(--skeleton-tone);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton-block {
+    background-image: linear-gradient(
+      110deg,
+      transparent 30%,
+      var(--skeleton-highlight) 50%,
+      transparent 70%
+    );
+    background-size: 200% 100%;
+    animation: tomato-shimmer 1.8s linear infinite;
+  }
+}
+
+@media (forced-colors: active) {
+  .skeleton-block {
+    forced-color-adjust: none;
+    background-color: GrayText;
+    background-image: none;
+  }
+}
+
+.bg-ops {
+  background-color: var(--bg);
+}
+
+/* ============================================================
+   TOMATO LIVE — ORIGINAL CINEMATIC FRONT-PAGE MOTION SYSTEM
+   Strictly compositor-only (transform, opacity) & opt-in via
+   prefers-reduced-motion: no-preference. Static fallback safe.
+   ============================================================ */
+
+/* Scroll progress hairline bar along top edge */
+.bazaar-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 60;
+  pointer-events: none;
+  background: linear-gradient(90deg, #ff6b35 0%, #ff9e44 55%, #ffc857 100%);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+@keyframes bazaar-grow-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .bazaar-scroll-progress {
+      animation: bazaar-grow-progress auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* Staggered hero entrance */
+@keyframes bazaar-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.bazaar-enter {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bazaar-enter {
+    animation: bazaar-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .bazaar-delay-1 { animation-delay: 60ms; }
+  .bazaar-delay-2 { animation-delay: 140ms; }
+  .bazaar-delay-3 { animation-delay: 220ms; }
+  .bazaar-delay-4 { animation-delay: 300ms; }
+  .bazaar-delay-5 { animation-delay: 380ms; }
+}
+
+/* Gentle cinematic slow zoom-in & zoom-out on hero food backdrop */
+@keyframes bazaar-kenburns {
+  0% { transform: scale(1) translate3d(0, 0, 0); }
+  50% { transform: scale(1.18) translate3d(-1.5%, -1%, 0); }
+  100% { transform: scale(1) translate3d(0, 0, 0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bazaar-kenburns {
+    animation: bazaar-kenburns 12s ease-in-out infinite;
+    will-change: transform;
+    transform-origin: center center;
+  }
+}
+
+/* Floating translucent dispatch pills bobbing at offset phases */
+@keyframes bazaar-float-a {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -7px, 0); }
+}
+
+@keyframes bazaar-float-b {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, 6px, 0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bazaar-float-a {
+    animation: bazaar-float-a 5.5s ease-in-out infinite;
+  }
+  .bazaar-float-b {
+    animation: bazaar-float-b 6.5s ease-in-out infinite;
+  }
+}
+
+/* Soft drifting ambient ember orbs behind hero */
+@keyframes bazaar-orb-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(28px, -18px, 0) scale(1.08); }
+}
+
+.bazaar-orb {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  filter: blur(56px);
+  opacity: 0.32;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bazaar-orb-a {
+    animation: bazaar-orb-drift 16s ease-in-out infinite;
+  }
+  .bazaar-orb-b {
+    animation: bazaar-orb-drift 21s ease-in-out infinite reverse;
+  }
+}
+
+/* Smooth infinite horizontal cuisine ticker (pauseable + hover pause) */
+@keyframes bazaar-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.bazaar-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 0.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bazaar-marquee-track {
+    animation: bazaar-marquee 34s linear infinite;
+  }
+  .bazaar-marquee-viewport:hover .bazaar-marquee-track,
+  .bazaar-marquee-viewport:focus-within .bazaar-marquee-track,
+  .bazaar-marquee-paused .bazaar-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+/* Scroll-linked reveal on below-the-fold sections & cards */
+@keyframes bazaar-scroll-reveal {
+  from {
+    opacity: 0.15;
+    transform: translate3d(0, 26px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .bazaar-reveal-on-scroll {
+      animation: bazaar-scroll-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+  }
+}
+
+/* Respect explicit Pause button for hero ambient animations too */
+.bazaar-motion-paused .bazaar-kenburns,
+.bazaar-motion-paused .bazaar-float-a,
+.bazaar-motion-paused .bazaar-float-b,
+.bazaar-motion-paused .bazaar-orb-a,
+.bazaar-motion-paused .bazaar-orb-b,
+.bazaar-motion-paused .bazaar-marquee-track {
+  animation-play-state: paused !important;
+}
+
+/* Edge-to-edge full-width front-page hero breakout (only used on CustomerHomePage '/') */
+.hero-fullbleed {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  margin-top: -1.5rem;
+  overflow: hidden;
+}
+
+@media (min-width: 1024px) {
+  .hero-fullbleed {
+    margin-top: -2rem;
+  }
+}
+
+/* Rich cinematic scrim in BOTH Dark & Light modes so the food photo stays vivid
+   and hero typography stays razor-sharp (just like Zomato/DoorDash hero bands!) */
+.hero-bg-scrim {
+  background:
+    radial-gradient(62% 80% at 56% 42%, rgba(9, 9, 11, 0.14), rgba(9, 9, 11, 0.62) 80%),
+    linear-gradient(180deg, rgba(9, 9, 11, 0.42) 0%, rgba(9, 9, 11, 0.30) 48%, rgba(9, 9, 11, 0.88) 92%, var(--bg) 100%);
+}
+
+[data-theme='light'] .hero-bg-scrim {
+  background:
+    radial-gradient(64% 82% at 58% 42%, rgba(18, 12, 8, 0.18), rgba(18, 12, 8, 0.56) 80%),
+    linear-gradient(180deg, rgba(18, 12, 8, 0.46) 0%, rgba(18, 12, 8, 0.32) 50%, rgba(18, 12, 8, 0.72) 86%, var(--bg) 100%);
+}
+
+.hero-text-shadow {
+  text-shadow: 0 3px 22px rgba(0, 0, 0, 0.65);
+}
+
+/* Vivid orange-to-gold gradient headline kept bright inside the cinema hero in BOTH themes */
+.hero-gradient-text {
+  background: linear-gradient(95deg, #ff7a45 0%, #ffa84d 50%, #ffd166 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.5));
+}

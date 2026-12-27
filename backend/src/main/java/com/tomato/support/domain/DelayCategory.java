@@ -1,0 +1,11 @@
+package com.tomato.support.domain;
+
+public enum DelayCategory {
+    RESTAURANT_NOT_ACCEPTED,
+    RESTAURANT_PREPARATION_DELAY,
+    WAITING_FOR_RIDER,
+    RIDER_ASSIGNMENT_DELAY,
+    RIDER_LOCATION_UNAVAILABLE,
+    DELIVERY_IN_PROGRESS,
+    UNKNOWN
+}

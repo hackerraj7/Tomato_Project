@@ -1,0 +1,12 @@
+# Development profile (NEVER use fallback secrets in staging or production)
+logging:
+  level:
+    com.tomato: DEBUG
+    org.springframework.security: INFO
+    org.flywaydb: INFO
+
+app:
+  cookie:
+    # Local HTTP development uses Lax and non-Secure cookies; set COOKIE_SECURE=true in HTTPS environments.
+    secure: ${COOKIE_SECURE:false}
+    same-site: ${COOKIE_SAME_SITE:Lax}

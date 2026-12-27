@@ -1,0 +1,172 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4-alpine
+    container_name: tomato-live-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-tomato_live}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/database/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB:-tomato_live}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    networks:
+      - tomato-network
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: tomato-live-redis
+    restart: unless-stopped
+    command: ["redis-server", "/usr/local/etc/redis/redis.conf"]
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+      - ./infrastructure/docker/redis.conf:/usr/local/etc/redis/redis.conf:ro
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    networks:
+      - tomato-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: tomato-live-backend
+    restart: unless-stopped
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
+      SERVER_PORT: 8080
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-tomato_live}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      FLYWAY_ENABLED: ${FLYWAY_ENABLED:-true}
+      # Phase 2: Auth & JWT
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET (>=32-byte Base64) in .env}
+      JWT_ACCESS_TOKEN_EXPIRATION: ${JWT_ACCESS_TOKEN_EXPIRATION:-900}
+      JWT_REFRESH_TOKEN_EXPIRATION: ${JWT_REFRESH_TOKEN_EXPIRATION:-604800}
+      JWT_ISSUER: ${JWT_ISSUER:-tomato-live}
+      APP_BASE_URL: ${APP_BASE_URL:-http://localhost:8080}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      COOKIE_SAME_SITE: ${COOKIE_SAME_SITE:-Lax}
+      ADMIN_BOOTSTRAP_ENABLED: ${ADMIN_BOOTSTRAP_ENABLED:-false}
+      ADMIN_BOOTSTRAP_NAME: ${ADMIN_BOOTSTRAP_NAME:-Tomato Live Admin}
+      ADMIN_BOOTSTRAP_EMAIL: ${ADMIN_BOOTSTRAP_EMAIL:-}
+      ADMIN_BOOTSTRAP_PASSWORD: ${ADMIN_BOOTSTRAP_PASSWORD:-}
+      ADMIN_BOOTSTRAP_PHONE: ${ADMIN_BOOTSTRAP_PHONE:-}
+      # Phase 3: Uploads
+      UPLOAD_DIR: /app/uploads
+      MAX_IMAGE_BYTES: ${MAX_IMAGE_BYTES:-5242880}
+      # Phase 5: Payments & Webhooks
+      PAYMENT_PROVIDER: ${PAYMENT_PROVIDER:-MOCK}
+      PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:-}
+      PAYMENT_WEBHOOK_TOLERANCE_SECONDS: ${PAYMENT_WEBHOOK_TOLERANCE_SECONDS:-300}
+      PAYMENT_CURRENCY: ${PAYMENT_CURRENCY:-INR}
+      # Phase 7: Rider GPS
+      RIDER_LOCATION_OFFLINE_AFTER_SECONDS: ${RIDER_LOCATION_OFFLINE_AFTER_SECONDS:-60}
+      RIDER_LOCATION_MAX_STALENESS_SECONDS: ${RIDER_LOCATION_MAX_STALENESS_SECONDS:-60}
+      RIDER_LOCATION_MAX_ACCURACY_METERS: ${RIDER_LOCATION_MAX_ACCURACY_METERS:-5000}
+      RIDER_LOCATION_RETENTION_HOURS: ${RIDER_LOCATION_RETENTION_HOURS:-24}
+      # Phase 8: Async Dispatch
+      DISPATCH_INITIAL_RADIUS_METERS: ${DISPATCH_INITIAL_RADIUS_METERS:-3000}
+      DISPATCH_RADIUS_STEP_METERS: ${DISPATCH_RADIUS_STEP_METERS:-2000}
+      DISPATCH_MAX_RADIUS_METERS: ${DISPATCH_MAX_RADIUS_METERS:-10000}
+      DISPATCH_OFFER_TIMEOUT_SECONDS: ${DISPATCH_OFFER_TIMEOUT_SECONDS:-30}
+      DISPATCH_MAX_ATTEMPTS: ${DISPATCH_MAX_ATTEMPTS:-5}
+      DISPATCH_LOCATION_MAX_AGE_SECONDS: ${DISPATCH_LOCATION_MAX_AGE_SECONDS:-60}
+      DISPATCH_MAX_OUTBOX_RETRIES: ${DISPATCH_MAX_OUTBOX_RETRIES:-5}
+      DISPATCH_REQUIRE_VERIFIED_RIDER: ${DISPATCH_REQUIRE_VERIFIED_RIDER:-true}
+      DISPATCH_SCHEDULER_ENABLED: ${DISPATCH_SCHEDULER_ENABLED:-true}
+      DISPATCH_STREAM_KEY: ${DISPATCH_STREAM_KEY:-dispatch:orders:ready}
+      # Phase 9: Live Tracking & ETA
+      TRACKING_AVG_SPEED_KMH: ${TRACKING_AVG_SPEED_KMH:-24.0}
+      TRACKING_ROAD_FACTOR: ${TRACKING_ROAD_FACTOR:-1.35}
+      TRACKING_DEFAULT_PREP_MINUTES: ${TRACKING_DEFAULT_PREP_MINUTES:-15}
+      TRACKING_MIN_ETA_MOVE_METERS: ${TRACKING_MIN_ETA_MOVE_METERS:-100.0}
+      TRACKING_LOCATION_FRESHNESS_SECONDS: ${TRACKING_LOCATION_FRESHNESS_SECONDS:-60}
+      TRACKING_HEARTBEAT_MS: ${TRACKING_HEARTBEAT_MS:-15000}
+      TRACKING_SSE_TIMEOUT_MS: ${TRACKING_SSE_TIMEOUT_MS:-1800000}
+      TRACKING_MAX_EMITTERS_PER_ORDER: ${TRACKING_MAX_EMITTERS_PER_ORDER:-20}
+      # Phase 10: AI Customer Support
+      AI_SUPPORT_PROVIDER: ${AI_SUPPORT_PROVIDER:-MOCK}
+      AI_SUPPORT_MODEL: ${AI_SUPPORT_MODEL:-tomato-support-mock-v1}
+      AI_PROVIDER_API_KEY: ${AI_PROVIDER_API_KEY:-}
+      AI_PROVIDER_BASE_URL: ${AI_PROVIDER_BASE_URL:-}
+      AI_PROVIDER_TIMEOUT_MS: ${AI_PROVIDER_TIMEOUT_MS:-8000}
+      AI_SUPPORT_MAX_MESSAGE_LENGTH: ${AI_SUPPORT_MAX_MESSAGE_LENGTH:-1000}
+      AI_SUPPORT_RATE_LIMIT_PER_MINUTE: ${AI_SUPPORT_RATE_LIMIT_PER_MINUTE:-20}
+      AI_SUPPORT_DELAY_THRESHOLD_MINUTES: ${AI_SUPPORT_DELAY_THRESHOLD_MINUTES:-15}
+      # Phase 11: Admin Analytics
+      ADMIN_ANALYTICS_CACHE_TTL_SECONDS: ${ADMIN_ANALYTICS_CACHE_TTL_SECONDS:-30}
+    volumes:
+      - uploads_data:/app/uploads
+    ports:
+      - "${SERVER_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/api/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - tomato-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ""
+    container_name: tomato-live-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+    volumes:
+      - ./infrastructure/docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - tomato-network
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  uploads_data:
+    driver: local
+
+networks:
+  tomato-network:
+    driver: bridge

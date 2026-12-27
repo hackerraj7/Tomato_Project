@@ -1,0 +1,14 @@
+package com.tomato.support.domain;
+
+public enum SupportIntent {
+    ORDER_STATUS,
+    ORDER_LOCATION,
+    ORDER_DELAY,
+    DELIVERY_ETA,
+    PAYMENT_STATUS,
+    ORDER_CANCELLATION,
+    RESTAURANT_INFORMATION,
+    GENERAL_SUPPORT,
+    HUMAN_SUPPORT_REQUIRED,
+    UNKNOWN
+}
