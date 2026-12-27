@@ -15,16 +15,8 @@
 
 **Production-grade food delivery, intelligent rider dispatch, live SSE tracking, signed payment webhooks, grounded AI customer support, and platform operations — architected for ~50,000 orders/day in one city.**
 
-[Explore Live App](https://tomato-live-rose.vercel.app/) · [OpenAPI / Swagger](https://tomato-live-rose.vercel.app/docs) · [Architecture](#-system-architecture) · [Project Structure](#-repository-structure) · [API Contract](#-required-api-contract) · [Run Locally](#-quick-start)
+[Explore Live App](https://tomato-live-rose.vercel.app/) · [OpenAPI / Swagger](https://tomato-live-rose.vercel.app/docs) · [Architecture](ARCHITECTURE.md) · [Project Structure](#-repository-structure) · [API Contract](#-required-api-contract) · [Run Locally](#-quick-start)
 
-</div>
-
----
-
-## Animated Dispatch & Real-Time Flow
-
-<div align="center">
-  <img src="assets/dispatch-flow.svg" alt="Animated End-to-End Order and Asynchronous Dispatch Pipeline" width="100%" />
 </div>
 
 ---
@@ -46,80 +38,7 @@
 
 > **Verified Live Stress Test (Production):** 8 real online riders (with 2 already at `2/2` max capacity) + **5 simultaneous paid orders** marked `READY` at once → **5/5 automatically routed to the closest free rider**, skipping full riders, with **`0` double assignments**, **`0` capacity violations**, and **`10/10` competing duplicate/cross-rider clash attacks blocked** (`409` / `403`).
 
----
-
-## System Architecture
-
-```mermaid
-flowchart TB
-    subgraph Clients["Frontend Apps (React 18 · TypeScript · Vite · Tailwind)"]
-        CUST["Customer Portal (/)"]
-        REST["Restaurant Console (/restaurant)"]
-        RIDER["Rider Mobile App (/rider)"]
-        ADMIN["Admin Ops HQ (/admin)"]
-    end
-
-    subgraph Edge["Vercel Services / Nginx Reverse Proxy"]
-        API["Spring Boot 3.4.5 API (Java 21 Modular Monolith)"]
-    end
-
-    subgraph Modules["Core Backend Modules"]
-        AUTH["auth · JWT + Refresh + RateLimit"]
-        CAT["restaurant · menu · PostgresImageStorage"]
-        ORD["order · State Machine + Idempotency"]
-        PAY["payment · HMAC-SHA256 Webhook"]
-        DSP["dispatch · Outbox + Async Worker"]
-        TRK["tracking · SSE Hub + ETA Engine"]
-        AI["support · NVIDIA NIM + Grounded Tools"]
-        ADM["admin · Analytics + Audit + Refunds"]
-    end
-
-    subgraph Data["Managed Data & Messaging Layer"]
-        PG[("PostgreSQL + PostGIS 3.6\n(Flyway V1–V11 · Source of Truth)")]
-        REDIS[("Redis 7 / Upstash TLS\n(Streams · GEO · Cache)")]
-        LLM["NVIDIA NIM API\n(Deterministic Fallback)"]
-    end
-
-    CUST & REST & RIDER & ADMIN -->|HTTPS / JWT / SSE| API
-    API --> AUTH & CAT & ORD & PAY & DSP & TRK & AI & ADM
-    ORD -->|After Commit Outbox| DSP
-    DSP <-->|dispatch:orders:ready| REDIS
-    DSP -->|Row Locks & Assignments| PG
-    TRK -->|Live Order Streams| CUST
-    TRK <-->|Latest Rider GEO| REDIS
-    PAY & CAT & ORD & AUTH & ADM --> PG
-    AI -->|Read-Only Order Lookups| PG
-    AI -.->|Optional External LLM| LLM
-```
-
----
-
-## Order Lifecycle & State Machine
-
-```mermaid
-stateDiagram-v2
-    [*] --> PLACED : Customer places order (Idempotency-Key)
-    PLACED --> PLACED : Payment Webhook (SUCCEEDED / FAILED)
-    PLACED --> ACCEPTED : Restaurant accepts (requires SUCCEEDED payment)
-    PLACED --> CANCELLED : Customer cancels or Restaurant rejects (reason required)
-    ACCEPTED --> PREPARING : Kitchen begins prep
-    ACCEPTED --> READY : Food packed & ready
-    PREPARING --> READY : Food packed & ready
-    ACCEPTED --> CANCELLED : Restaurant cancels (refund_required=true if paid)
-    READY --> PICKED_UP : Assigned rider confirms pickup
-    PICKED_UP --> DELIVERED : Assigned rider confirms delivery
-    CANCELLED --> CANCELLED : Admin issues confirmed refund (REFUNDED)
-    DELIVERED --> [*]
-```
-
-### Deadlock-Safe Atomic Dispatch Lock Order
-Every offer accept and admin manual rider assignment acquires PostgreSQL `PESSIMISTIC_WRITE` row locks in one strict global order:
-
-```text
-1. Rider  ──▶  2. Offer (if offer-based)  ──▶  3. Order  ──▶  4. DispatchJob
-```
-
-Combined with partial unique constraints (`uq_rider_offers_active_order`, `uq_rider_assignments_active_order`), neither two riders nor parallel admin requests can ever double-assign an order or exceed a rider's carrying capacity.
+> For the full system architecture diagram, animated dispatch pipeline, order state machine, deadlock-safe lock order, and scaling guarantees, see **[ARCHITECTURE.md](ARCHITECTURE.md)**.
 
 ---
 
@@ -127,6 +46,7 @@ Combined with partial unique constraints (`uq_rider_offers_active_order`, `uq_ri
 
 ```text
 Tomato_accio/
+├── ARCHITECTURE.md                     # System architecture, dispatch flow & state machine diagrams
 ├── assets/
 │   ├── tomato-live-banner.svg          # Animated SVG hero banner for README
 │   └── dispatch-flow.svg               # Animated SVG async dispatch pipeline diagram
